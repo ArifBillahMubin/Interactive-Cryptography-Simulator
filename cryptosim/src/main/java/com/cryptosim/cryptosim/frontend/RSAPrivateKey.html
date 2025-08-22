@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RSA Private Key Generator</title>
+    <style>
+        /* SAME CSS as PublicKey page */
+        body {
+            background: linear-gradient(to bottom, rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url(./img/caesarcipher.jpg);
+            background-size: cover;
+            margin: 0;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav {
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .nav-item ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin-right: 50px;
+        }
+
+        .nav-item ul a {
+            text-decoration: none;
+            color: rgb(232, 103, 10);
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .nav-item ul a:hover {
+            font-size: 30px;
+        }
+
+        .logo {
+            width: 250px;
+            margin-left: 50px;
+        }
+
+        .logo img {
+            width: 100%;
+        }
+
+        .box-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 74.5vh;
+        }
+
+        .box {
+            background: rgb(0, 51, 102);
+            padding: 20px;
+            border: 4px solid #e85555;
+            max-width: 600px;
+            color: #e0e0e0;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .box-title {
+            color: tomato;
+            font-size: 30px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-size: 18px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: tomato;
+            border: none;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 10px;
+            color: #e0e0e0;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #eef;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            padding: 25px 0;
+            align-items: center;
+        }
+
+        .footer h1 {
+            font-size: 20px;
+            color: tomato;
+            margin: 0;
+        }
+
+        .footer h3 {
+            font-size: 18px;
+            color: tomato;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="nav">
+            <div class="logo"><a href="index.html"><img src="./img/logo.png" alt="Logo"></a></div>
+            <div class="nav-item">
+                <ul>
+                    <li><a href="RSAPublicKey.html">Public Key Generator</a></li>
+                    <li><a href="RSAPrivateKey.html">Private Key Generator</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="box-container">
+            <div class="box">
+                <h2 class="box-title">Private Key Generator</h2>
+                <label>Prime p:</label>
+                <input id="p2" type="number" placeholder="Enter prime number p">
+                <label>Prime q:</label>
+                <input id="q2" type="number" placeholder="Enter prime number q">
+                <label>Public exponent (e):</label>
+                <input id="e" type="number" placeholder="Enter public key e">
+                <button onclick="generatePrivate()" class="btn-primary">Generate Private Key</button>
+                <div class="result" id="privateKey">Result will appear here</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <h1>© 2025 All rights reserved | ABTech</h1>
+        <h3>Developed by Arif and Raj</h3>
+    </footer>
+
+    <script>
+        async function generatePrivate() {
+            const p = document.getElementById("p2").value;
+            const q = document.getElementById("q2").value;
+            const e = document.getElementById("e").value;
+            const response = await fetch("http://localhost:8080/api/rsa/generate/private", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ p, q, e })
+            });
+            const text = await response.text();
+            document.getElementById("privateKey").textContent = text;
+        }
+    </script>
+</body>
+
+</html>

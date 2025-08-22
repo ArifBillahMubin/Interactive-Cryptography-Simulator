@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Playfair Cipher Simulation</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url(./img/caesarcipher.jpg);
+            background-size: cover;
+            margin: 0;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.6);
+            
+        }
+
+        .nav-item ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin-right: 50px;
+        }
+
+        .nav-item ul a {
+            text-decoration: none;
+            color: rgb(232, 103, 10);
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .nav-item ul a:hover {
+            font-size: 30px;
+        }
+
+        .logo {
+            width: 250px;
+            margin-left: 50px;
+        }
+
+        .logo img {
+            width: 100%;
+        }
+
+        .box-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 74.5vh;
+        }
+
+        .box {
+            background: rgb(0, 51, 102);
+            padding: 20px;
+            border: 4px solid #e85555;
+            max-width: 600px;
+            color: #e0e0e0;
+            opacity: 0;
+            animation: fadeSlideUp 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .box-title {
+            color: tomato;
+            font-size: 35px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        .btn-box {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-size: 20px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: tomato;
+            border: none;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 10px;
+            color: #e0e0e0;
+        }
+
+        .result {
+            background: #eef;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.603);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            padding: 25px 0;
+            align-items: center;
+        }
+
+        .footer h1 {
+            font-size: 20px;
+            color: tomato;
+            align-items: center;
+            margin: 0;
+        }
+        .footer h3{
+            font-size: 18px;
+            color: tomato;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="nav">
+            <div class="logo"><a href="index.html"><img src="./img/logo.png" alt=""></a></div>
+            <div class="nav-item">
+                <ul>
+                    <li><a href="CaesarCipher.html">Caesar Cipher</a></li>
+                    <li><a href="MultiplicativeCipher.html">Multiplicative Cipher</a></li>
+                    <li><a href="AffineCipher.html">Affine Cipher</a></li>
+                    <li><a href="AutokeyCipher.html">Autokey Cipher</a></li>
+                    <li><a href="PlayfairCipher.html">Playfair Cipher</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="box-container">
+            <div class="box">
+                <h2 class="box-title">Playfair Cipher Simulator</h2>
+                <label>Enter Text:</label>
+                <textarea id="inputText" placeholder="HELLO..."></textarea>
+
+                <label>Enter Key:</label>
+                <input id="key" type="text" placeholder="KEY">
+
+                <div class="btn-box">
+                    <button onclick="encrypt()" class="btn-primary">Encrypt</button>
+                    <button onclick="decrypt()" class="btn-primary">Decrypt</button>
+                </div>
+
+                <div class="result" id="output">Result will appear here</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <h1>© 2025 All rights reserved | ABTech</h1>
+        <h3>Developed by Arif and Raj</h3>
+    </footer>
+
+    <script>
+        async function encrypt() {
+            const text = document.getElementById('inputText').value;
+            const key = document.getElementById('key').value;
+
+            const response = await fetch('http://localhost:8080/api/playfair/encrypt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text, key })
+            });
+
+            const data = await response.json();
+            document.getElementById('output').textContent = 'Encrypted: ' + data.result;
+        }
+
+        async function decrypt() {
+            const text = document.getElementById('inputText').value;
+            const key = document.getElementById('key').value;
+
+            const response = await fetch('http://localhost:8080/api/playfair/decrypt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text, key })
+            });
+
+            const data = await response.json();
+            document.getElementById('output').textContent = 'Decrypted: ' + data.result;
+        }
+    </script>
+</body>
+
+</html>
